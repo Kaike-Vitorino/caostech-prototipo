@@ -157,6 +157,8 @@ button { cursor: pointer; }
 .panel-header p { margin-top: 5px; color: var(--muted); font-size: .83rem; line-height: 1.45; }
 .semester { display: grid; flex: none; gap: 4px; color: var(--muted); font-size: .72rem; font-weight: 650; }
 .semester select { padding: 7px; background: white; color: #19372f; border: 1px solid #d8dfd6; border-radius: 7px; font-size: .9rem; }
+.demo-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 20px 0 0; padding-block: 13px; }
+.demo-controls + .planner { margin-top: 15px; }
 .course-list, .plan-list, .student-list { margin: 17px 0 0; padding: 0; list-style: none; }
 .course {
   display: flex;
@@ -194,6 +196,7 @@ button { cursor: pointer; }
 .history li + li { margin-top: 4px; }
 .scenario { margin-top: 18px; }
 .scenario p { margin-top: 8px; line-height: 1.55; color: var(--muted); }
+.scenario .button { margin-top: 10px; }
 
 .planned-course {
   display: flex;
@@ -224,6 +227,20 @@ button { cursor: pointer; }
 .feedback[data-kind="info"] { color: #1d5847; background: #eff5ec; }
 
 .overview { margin-top: 24px; }
+.overview .panel-header { flex-wrap: wrap; }
+.resources details { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.resources summary { cursor: pointer; color: var(--green-dark); font-size: .9rem; font-weight: 650; }
+.resources h3, .offer-grid h3 { margin-top: 12px; font-size: .88rem; }
+.offer-grid h3 { margin-top: 0; }
+.resource-list, .department-list { margin: 9px 0 0; font-size: .85rem; line-height: 1.55; }
+.resource-list { padding-left: 20px; }
+.resource-list li + li { margin-top: 3px; }
+.department-list dt { margin-top: 8px; font-weight: 650; }
+.department-list dd { margin-left: 0; }
+.offer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; margin-top: 13px; }
+.case-note, .access-notice p { margin-top: 12px; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.access-notice a { display: inline-block; margin-top: 16px; text-decoration: none; }
+.access-notice h2 { color: #852a31; font-size: 1.2rem; }
 .student-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
 .student-row p { margin-top: 4px; color: var(--muted); font-size: .83rem; line-height: 1.45; }
 .student-row .tag { flex: none; }
@@ -279,6 +296,7 @@ button { cursor: pointer; }
   .hero h1 { font-size: 1.9rem; }
   .hero::after { right: -150px; }
   .planner, .overview { margin-top: 14px; }
+  .demo-controls { margin-top: 14px; }
   .use-case-figure, .use-case-details { margin-top: 14px; }
   .panel { padding: 15px; }
   .metrics { gap: 6px; }

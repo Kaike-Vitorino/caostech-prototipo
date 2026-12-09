@@ -1,72 +1,126 @@
 const courses = {
-  MAT101: { name: "Matemática Discreta", hours: 60, terms: ["2027.1", "2027.2"] },
-  INF101: { name: "Fundamentos de Programação", hours: 60, terms: ["2027.1", "2027.2"] },
-  INF201: { name: "Estruturas de Dados", hours: 60, terms: ["2027.1"], prerequisite: "INF101" },
-  INF120: { name: "Banco de Dados I", hours: 60, terms: ["2027.1"] },
-  INF230: { name: "Redes de Computadores", hours: 60, terms: ["2027.2"] },
+  MAT101: { name: "Matemática Discreta", hours: 60, terms: ["2027.1", "2027.2"], block: "Comum" },
+  INF101: { name: "Fundamentos de Programação", hours: 60, terms: ["2027.1", "2027.2"], block: "Comum" },
+  INF201: { name: "Estruturas de Dados", hours: 60, terms: ["2027.1"], block: "Comum", prerequisite: "INF101" },
+  INF120: { name: "Banco de Dados I", hours: 60, terms: ["2027.1"], block: "Dados" },
+  INF230: { name: "Redes de Computadores", hours: 60, terms: ["2027.2"], block: "Comum" },
+  INF240: { name: "Engenharia de Software", hours: 60, terms: ["2027.2"], block: "Software", prerequisite: "INF201" },
   UNI101: { name: "Comunicação Acadêmica" },
   INF100: { name: "Introdução à Computação" },
-  INF105: { name: "Lógica Computacional" },
 };
 
+const courseName = "Ciência da Computação";
 const catalogIds = Object.keys(courses).filter((id) => courses[id].terms);
-const students = [
-  {
+const students = {
+  E01: {
     name: "Marina Costa",
-    planned: ["UNI101", "INF100", "INF105"],
-    completed: ["UNI101", "INF100"],
-  },
-  {
-    name: "João Ribeiro",
-    planned: ["UNI101", "INF100", "INF101"],
-    completed: ["UNI101", "INF100", "INF101"],
-  },
-  {
-    name: "Bianca Alves",
-    planned: ["INF100", "INF105"],
-    completed: ["INF100", "INF105"],
-  },
-];
-
-const profiles = {
-  student: {
-    name: `${students[0].name} · E01`,
     initials: "MC",
+    course: courseName,
+    advisor: "O01",
+    completed: ["UNI101", "INF100"],
+    referencePlan: ["INF201"],
+    closingHistory: ["INF101"],
+  },
+  E02: {
+    name: "João Ribeiro",
+    initials: "JR",
+    course: courseName,
+    advisor: "O02",
+    completed: ["MAT101"],
+    equivalents: ["INF101"],
+    referencePlan: ["INF120"],
+    closingHistory: [],
+  },
+  E03: {
+    name: "Bianca Alves",
+    initials: "BA",
+    course: courseName,
+    advisor: "O02",
+    completed: ["MAT101", "INF101"],
+    areas: ["Dados", "Software"],
+    referencePlan: ["INF201"],
+    closingHistory: ["INF101", "INF201"],
+  },
+  E04: {
+    name: "Lucas Mendes",
+    course: "Sistemas de Informação",
+    advisor: "O03",
+    referencePlan: ["INF201"],
+    closingHistory: ["INF101"],
+  },
+};
+
+const staff = {
+  advisor: { name: "Rafael Lima · O01", initials: "RL" },
+  coordinator: { name: "Coordenação de curso · C01", initials: "CC" },
+};
+
+const areas = {
+  plano: {
+    section: "student-view",
+    profiles: ["student"],
     title: "Meu plano acadêmico",
     description: "Consulte a oferta de disciplinas e organize seu próximo semestre.",
   },
-  advisor: {
-    name: "Rafael Lima",
-    initials: "RL",
-    title: "Acompanhamento de orientandos",
-    description: "Veja os alertas gerados ao comparar o plano com o histórico acadêmico.",
+  recursos: {
+    section: "resources",
+    profiles: ["student", "advisor"],
+    title: "Recursos acadêmicos",
+    description: "Consulte os materiais usados para montar e revisar o plano de graduação.",
   },
-  coordinator: {
-    name: "Coordenação de curso",
-    initials: "CC",
-    title: "Visão geral do curso",
-    description: "Acompanhe a situação acadêmica dos estudantes de Ciência da Computação.",
+  roteiro: {
+    section: "recommendation",
+    profiles: ["student"],
+    title: "Roteiro personalizado",
+    description: "Veja uma sugestão de disciplinas por semestre para o estudante selecionado.",
+  },
+  progresso: {
+    section: "overview",
+    profiles: ["student", "advisor", "coordinator"],
+    title: "Progresso acadêmico",
+    description: "Compare as disciplinas previstas com o histórico de encerramento do semestre.",
+  },
+  alertas: {
+    section: "overview",
+    profiles: ["advisor", "coordinator"],
+    title: "Painel de alertas",
+    description: "Consulte as pendências do encerramento do semestre no seu escopo.",
   },
 };
 
 const storageKey = "caostech.plans.v1";
-const initialTerm = "2027.1";
 const semester = document.getElementById("semester");
+const terms = Array.from(semester.options, ({ value }) => value);
+const studentSample = document.getElementById("student-sample");
+const prerequisiteSample = document.getElementById("prerequisite-sample");
+const closingHistory = document.getElementById("closing-history");
 const feedback = document.getElementById("feedback");
 const catalogList = document.getElementById("catalog-list");
 const planList = document.getElementById("plan-list");
-const completed = students[0].completed;
-const savedPlans = loadPlans();
-const drafts = {};
+const overviewContent = document.getElementById("overview-content");
+const recommendationContent = document.getElementById("recommendation-content");
+const planStates = Object.fromEntries(Array.from(studentSample.options, ({ value }) => [
+  value, { saved: loadPlans(value), drafts: {} },
+]));
+let profile = "student";
 
-function loadPlans() {
-  const plans = { [initialTerm]: ["MAT101"] };
+function planKey(studentId) {
+  return studentId === "E01" ? storageKey : `${storageKey}.${studentId}`;
+}
+
+function examplePlan(studentId, term) {
+  if (studentId !== "E01") return [];
+  return term === "2027.1" ? ["MAT101"] : ["INF230"];
+}
+
+function loadPlans(studentId) {
+  const plans = Object.fromEntries(terms.map((term) => [term, examplePlan(studentId, term)]));
 
   try {
-    const stored = JSON.parse(localStorage.getItem(storageKey));
-    for (const { value } of semester.options) {
-      if (Array.isArray(stored?.[value])) {
-        plans[value] = [...new Set(stored[value].filter((id) => catalogIds.includes(id)))];
+    const stored = JSON.parse(localStorage.getItem(planKey(studentId)));
+    for (const term of terms) {
+      if (Array.isArray(stored?.[term])) {
+        plans[term] = [...new Set(stored[term].filter((id) => catalogIds.includes(id)))];
       }
     }
   } catch {
@@ -77,9 +131,26 @@ function loadPlans() {
 }
 
 function getDraft() {
+  const { saved, drafts } = planStates[studentSample.value];
   const term = semester.value;
-  drafts[term] ??= [...(savedPlans[term] ?? [])];
+  drafts[term] ??= [...saved[term]];
   return drafts[term];
+}
+
+function completedForPlan() {
+  const { completed } = students[studentSample.value];
+  if (studentSample.value === "E01" && prerequisiteSample.value === "completed") {
+    return [...completed, "INF101"];
+  }
+  return completed;
+}
+
+function satisfiedForPlan() {
+  return [...completedForPlan(), ...(students[studentSample.value].equivalents ?? [])];
+}
+
+function courseLabel(id) {
+  return `${id} · ${courses[id].name}`;
 }
 
 function hasOffer(course, term) {
@@ -87,7 +158,7 @@ function hasOffer(course, term) {
 }
 
 function hasPendingPrerequisite(course) {
-  return course.prerequisite && !completed.includes(course.prerequisite);
+  return course.prerequisite && !satisfiedForPlan().includes(course.prerequisite);
 }
 
 function renderCatalog() {
@@ -121,12 +192,12 @@ function renderCatalog() {
 function renderPlan() {
   const term = semester.value;
   const draft = getDraft();
-  const saved = savedPlans[term];
-  const changed = JSON.stringify(draft) !== JSON.stringify(saved ?? []);
+  const saved = planStates[studentSample.value].saved[term];
+  const changed = JSON.stringify(draft) !== JSON.stringify(saved);
   const status = document.getElementById("plan-status");
 
   document.getElementById("plan-term").textContent = `Semestre ${term}`;
-  status.textContent = changed ? "Alterações pendentes" : saved ? "Salvo" : "Sem plano salvo";
+  status.textContent = changed ? "Alterações pendentes" : "Salvo";
   status.className = changed ? "tag tag-warning" : "tag tag-neutral";
   document.getElementById("empty-plan").hidden = draft.length > 0;
   document.getElementById("plan-hours").textContent = `${draft.reduce((sum, id) => sum + courses[id].hours, 0)} h`;
@@ -190,93 +261,210 @@ function savePlan() {
     }
   }
   if (issues.length > 0) {
-    const message = savedPlans[term]
-      ? "Não foi possível salvar. A versão salva foi preservada."
-      : "Não foi possível salvar o plano.";
-    showFeedback("error", message, issues);
+    showFeedback("error", "Não foi possível salvar. A versão salva foi preservada.", issues);
     return;
   }
 
-  const nextPlans = { ...savedPlans, [term]: [...draft] };
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(nextPlans));
-  } catch {
-    showFeedback("error", "O armazenamento do navegador está indisponível. Tente abrir o protótipo por um servidor local.");
-    return;
-  }
-
-  savedPlans[term] = nextPlans[term];
+  if (!storePlan(draft)) return;
   renderPlan();
   showFeedback("success", "Plano salvo com sucesso neste navegador.");
 }
 
-function reopenPlan() {
+function storePlan(plan) {
+  const studentId = studentSample.value;
+  const { saved } = planStates[studentId];
   const term = semester.value;
-  const saved = savedPlans[term];
-  drafts[term] = [...(saved ?? [])];
-  renderCatalog();
-  renderPlan();
-  showFeedback("info", saved ? "Versão salva reaberta." : "Este semestre ainda não tem plano salvo.");
+  const nextPlans = { ...saved, [term]: [...plan] };
+  try {
+    localStorage.setItem(planKey(studentId), JSON.stringify(nextPlans));
+  } catch {
+    showFeedback("error", "O armazenamento do navegador está indisponível. Tente abrir o protótipo por um servidor local.");
+    return false;
+  }
+  saved[term] = nextPlans[term];
+  return true;
 }
 
-function renderOverview(profile) {
-  const isAdvisor = profile === "advisor";
-  const results = students.map((student) => ({
-    name: student.name,
-    missing: student.planned.filter((id) => !student.completed.includes(id)),
-  }));
-  const deviations = results.filter((student) => student.missing.length > 0).length;
-  const metrics = isAdvisor ? "" : `
-    <div class="metrics">
-      <div class="metric"><strong>${results.length}</strong><span>Estudantes</span></div>
-      <div class="metric"><strong>${results.length - deviations}</strong><span>Em dia</span></div>
-      <div class="metric"><strong>${deviations}</strong><span>Com desvio</span></div>
-    </div>`;
+function reopenPlan() {
+  const term = semester.value;
+  const { saved, drafts } = planStates[studentSample.value];
+  drafts[term] = [...saved[term]];
+  renderCatalog();
+  renderPlan();
+  showFeedback("info", "Versão salva reaberta.");
+}
 
-  document.getElementById("overview-title").textContent = isAdvisor ? "Meus orientandos" : "Situação dos estudantes";
-  document.getElementById("overview-description").textContent = "Comparativo entre plano e histórico do semestre 2026.2.";
-  document.getElementById("overview-content").innerHTML = `
+function renderStudentPlan() {
+  const completed = completedForPlan().map((id) => `<li>${courseLabel(id)}</li>`);
+  const equivalents = (students[studentSample.value].equivalents ?? []).map((id) =>
+    `<li>${courseLabel(id)} (equivalência reconhecida)</li>`);
+  document.getElementById("history-list").innerHTML = completed.concat(equivalents).join("");
+  renderCatalog();
+  renderPlan();
+}
+
+function renderResources() {
+  document.getElementById("resource-catalog").innerHTML = catalogIds.map((id) => {
+    const course = courses[id];
+    const requirement = course.prerequisite ? ` · Requer ${courseLabel(course.prerequisite)}` : "";
+    return `<li>${courseLabel(id)} · ${course.hours} h${requirement}</li>`;
+  }).join("");
+
+  document.getElementById("resource-curriculum").innerHTML = ["Comum", "Dados", "Software"].map((block) => `
+    <h3>${block === "Comum" ? "Bloco comum" : `Bloco especializado em ${block}`}</h3>
+    <ul class="resource-list">
+      ${catalogIds.filter((id) => courses[id].block === block).map((id) => `<li>${courseLabel(id)}</li>`).join("")}
+    </ul>`).join("");
+
+  document.getElementById("resource-offer").innerHTML = terms.map((term) => `
+    <div class="metric">
+      <h3>${term}</h3>
+      <ul class="resource-list">
+        ${catalogIds.map((id) => `<li>${courseLabel(id)} · ${hasOffer(courses[id], term) ? "Ofertada" : "Fora da oferta"}</li>`).join("")}
+      </ul>
+    </div>`).join("");
+}
+
+function generateRecommendation() {
+  const { areas: specializations = [], equivalents = [] } = students[studentSample.value];
+  const satisfied = new Set(satisfiedForPlan());
+  const required = catalogIds.filter((id) => courses[id].block === "Comum" || specializations.includes(courses[id].block));
+  const recommendations = terms.map((term) => {
+    const suggestions = required.filter((id) => {
+      const course = courses[id];
+      return !satisfied.has(id) && hasOffer(course, term) &&
+        (!course.prerequisite || satisfied.has(course.prerequisite));
+    });
+    for (const id of suggestions) satisfied.add(id);
+    const list = suggestions.map((id) => `<li>${courseLabel(id)} · ${courses[id].block}</li>`).join("");
+    return `<div class="metric"><h3>${term}</h3><ul class="resource-list">${list || "<li>Sem disciplinas recomendadas</li>"}</ul></div>`;
+  });
+  const pending = required.filter((id) => !satisfied.has(id));
+
+  recommendationContent.innerHTML = `
+    ${specializations.length ? `<p class="case-note">Áreas consideradas • ${specializations.join(" e ")}</p>` : ""}
+    ${equivalents.map((id) => `<p class="case-note">${courseLabel(id)} · Requisito cumprido por equivalência reconhecida</p>`).join("")}
+    <div class="offer-grid">${recommendations.join("")}</div>
+    ${pending.length ? `<p class="case-note">Sem encaixe nesses semestres • ${pending.map(courseLabel).join(", ")}</p>` : ""}`;
+}
+
+function renderOverview(area) {
+  const alerts = area === "alertas";
+  const scope = {
+    student: ([id]) => id === studentSample.value,
+    advisor: ([, student]) => student.advisor === "O01",
+    coordinator: ([, student]) => student.course === courseName,
+  };
+  const results = Object.entries(students).filter(scope[profile]).map(([id, student]) => {
+    const history = [...student.closingHistory, ...(student.equivalents ?? [])];
+    if (id === "E01" && closingHistory.value === "regular") history.push("INF201");
+    return { id, student, missing: student.referencePlan.filter((courseId) => !history.includes(courseId)) };
+  });
+  const deviations = results.filter(({ missing }) => missing.length > 0);
+  const rows = alerts ? deviations : results;
+  const metrics = profile === "coordinator" ? `
+    <div class="metrics">
+      <div class="metric"><strong>${results.length}</strong><span>Estudantes do curso</span></div>
+      <div class="metric"><strong>${results.length - deviations.length}</strong><span>Em dia</span></div>
+      <div class="metric"><strong>${deviations.length}</strong><span>Com desvio</span></div>
+    </div>` : "";
+
+  const title = profile === "advisor" ? "Meus orientandos" : profile === "coordinator" ? "Situação do curso" : "Meu progresso";
+  document.getElementById("overview-title").textContent = title;
+  document.getElementById("overview-description").textContent = "Plano de referência no encerramento de 2027.1.";
+  document.getElementById("closing-control").hidden = !results.some(({ id }) => id === "E01");
+  overviewContent.innerHTML = `
     ${metrics}
-    <ul class="student-list">
-      ${results.map(({ name, missing }) => `
-        <li class="student-row">
-          <div>
-            <strong>${name}</strong>
-            ${missing.length ? `<p>Falta concluir ${missing.map((id) => courses[id].name).join(", ")}.</p>` : ""}
-          </div>
-          <span class="tag ${missing.length ? "tag-warning" : "tag-green"}">${missing.length ? "Desvio no plano" : "Em dia"}</span>
-        </li>`).join("")}
-    </ul>`;
+    ${rows.length ? `<ul class="student-list">${rows.map(({ id, student, missing }) => `
+      <li class="student-row">
+        <div>
+          <strong>${student.name} · ${id}</strong>
+          <p>${student.course} · 2027.1</p>
+          <p>Previsto • ${student.referencePlan.map(courseLabel).join(", ")}</p>
+          <p>${missing.length ? `Pendente • ${missing.map(courseLabel).join(", ")}` : "Disciplinas previstas cumpridas."}</p>
+        </div>
+        <span class="tag ${missing.length ? "tag-warning" : "tag-green"}">${missing.length ? "Desvio no plano" : "Em dia"}</span>
+      </li>`).join("")}</ul>` : '<p class="case-note">Nenhum alerta no seu escopo.</p>'}`;
+}
+
+function defaultArea() {
+  return profile === "student" ? "plano" : "alertas";
+}
+
+function renderCurrentArea() {
+  const route = location.hash.slice(1) || defaultArea();
+  const area = Object.hasOwn(areas, route) ? areas[route] : null;
+  const allowed = area?.profiles.includes(profile);
+  const isStudent = profile === "student";
+  const student = students[studentSample.value];
+  const identity = isStudent ? `${student.name} · ${studentSample.value}` : staff[profile].name;
+
+  document.getElementById("identity").textContent = identity;
+  document.getElementById("avatar").textContent = isStudent ? student.initials : staff[profile].initials;
+  document.getElementById("hero-title").textContent = area?.title ?? "Área do protótipo";
+  document.getElementById("hero-description").textContent = allowed ? area.description : "Volte à área disponível para o perfil selecionado.";
+  document.getElementById("student-controls").hidden = !isStudent || !allowed;
+  document.getElementById("prerequisite-control").hidden = route !== "plano" || studentSample.value !== "E01";
+
+  for (const section of new Set(Object.values(areas).map(({ section }) => section))) {
+    document.getElementById(section).hidden = !allowed || area.section !== section;
+  }
+  for (const link of document.querySelectorAll('#area-nav a[href^="#"]')) {
+    const destination = link.getAttribute("href").slice(1);
+    link.hidden = !areas[destination].profiles.includes(profile);
+    link.removeAttribute("aria-current");
+    if (allowed && destination === route) link.setAttribute("aria-current", "page");
+  }
+
+  document.getElementById("access-notice").hidden = allowed;
+  document.getElementById("access-title").textContent = area ? "Acesso negado" : "Área indisponível";
+  document.getElementById("access-description").textContent = area
+    ? "Esta área é reservada a outros perfis. Seu perfil atual foi mantido."
+    : "Escolha uma das áreas disponíveis no menu.";
+  document.getElementById("access-return").href = `#${defaultArea()}`;
+
+  overviewContent.replaceChildren();
+  if (!allowed) return;
+  if (route === "plano") renderStudentPlan();
+  if (area.section === "overview") renderOverview(route);
 }
 
 const profileButtons = document.querySelectorAll("button[data-profile]");
 for (const button of profileButtons) {
   button.addEventListener("click", () => {
-    const profile = button.dataset.profile;
-    const isStudent = profile === "student";
-    const details = profiles[profile];
-
+    profile = button.dataset.profile;
     for (const peer of profileButtons) peer.removeAttribute("aria-current");
     button.setAttribute("aria-current", "true");
-    document.getElementById("hero-title").textContent = details.title;
-    document.getElementById("hero-description").textContent = details.description;
-    document.getElementById("identity").textContent = details.name;
-    document.getElementById("avatar").textContent = details.initials;
-    document.getElementById("student-view").hidden = !isStudent;
-    document.getElementById("overview").hidden = isStudent;
-    if (!isStudent) renderOverview(profile);
+    history.replaceState(null, "", `#${defaultArea()}`);
+    renderCurrentArea();
   });
 }
 
+studentSample.addEventListener("change", () => {
+  showFeedback("", "");
+  recommendationContent.replaceChildren();
+  renderCurrentArea();
+});
+prerequisiteSample.addEventListener("change", () => {
+  showFeedback("", "");
+  recommendationContent.replaceChildren();
+  renderStudentPlan();
+});
 semester.addEventListener("change", () => {
   showFeedback("", "");
-  renderCatalog();
-  renderPlan();
+  renderStudentPlan();
 });
+closingHistory.addEventListener("change", renderCurrentArea);
+window.addEventListener("hashchange", renderCurrentArea);
 catalogList.addEventListener("click", toggleCourse);
 planList.addEventListener("click", toggleCourse);
 document.getElementById("save-plan").addEventListener("click", savePlan);
 document.getElementById("reopen-plan").addEventListener("click", reopenPlan);
-document.getElementById("history-list").innerHTML = completed.map((id) => `<li>${courses[id].name}</li>`).join("");
-renderCatalog();
-renderPlan();
+document.getElementById("reset-plan").addEventListener("click", () => {
+  if (!storePlan(examplePlan(studentSample.value, semester.value))) return;
+  reopenPlan();
+  showFeedback("info", "Plano de exemplo restaurado para este semestre.");
+});
+document.getElementById("generate-recommendation").addEventListener("click", generateRecommendation);
+renderResources();
+renderCurrentArea();

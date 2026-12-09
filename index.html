@@ -23,7 +23,12 @@
       <button type="button" data-profile="coordinator">Coordenação</button>
     </nav>
 
-    <nav class="page-nav" aria-label="Documentação">
+    <nav class="page-nav" id="area-nav" aria-label="Áreas do protótipo">
+      <a href="#plano" aria-current="page">Meu plano</a>
+      <a href="#recursos">Recursos acadêmicos</a>
+      <a href="#roteiro">Roteiro personalizado</a>
+      <a href="#progresso">Progresso</a>
+      <a href="#alertas" hidden>Painel de alertas</a>
       <a href="./casos-de-uso.html">Diagrama de casos de uso</a>
     </nav>
 
@@ -45,6 +50,24 @@
         <h1 id="hero-title">Meu plano acadêmico</h1>
         <p id="hero-description">Consulte a oferta de disciplinas e organize seu próximo semestre.</p>
       </header>
+
+      <div class="panel demo-controls" id="student-controls">
+        <label class="semester">
+          <span>Estudante da demonstração</span>
+          <select id="student-sample">
+            <option value="E01">E01 · Estudante regular</option>
+            <option value="E02">E02 · Estudante transferido</option>
+            <option value="E03">E03 · Dados e Software</option>
+          </select>
+        </label>
+        <label class="semester" id="prerequisite-control">
+          <span>Histórico de E01 para o plano</span>
+          <select id="prerequisite-sample">
+            <option value="pending">INF101 pendente</option>
+            <option value="completed">INF101 concluída</option>
+          </select>
+        </label>
+      </div>
 
       <section id="student-view" class="planner" aria-label="Planejamento acadêmico">
         <section class="panel catalog" aria-labelledby="catalog-title">
@@ -88,10 +111,60 @@
             <button class="button secondary" type="button" id="reopen-plan">Reabrir plano salvo</button>
           </div>
           <details class="scenario">
-            <summary>Caso de teste CT005</summary>
-            <p>Em 2027.1, adicione INF201 (Estruturas de Dados) e tente salvar. O pré-requisito INF101 está pendente. Reabra o plano para conferir a versão salva.</p>
+            <summary>Casos de teste do plano</summary>
+            <p>Para CT004 e CT006, use E01 com INF101 concluída. Teste INF201 em 2027.1 e em 2027.2. Para CT005, use INF101 pendente em 2027.1.</p>
+            <button class="button secondary" type="button" id="reset-plan">Restaurar plano de exemplo do semestre</button>
           </details>
         </section>
+      </section>
+
+      <section class="panel overview resources" id="resources" aria-labelledby="resources-title" hidden>
+        <header class="panel-header">
+          <div>
+            <h2 id="resources-title">Materiais de referência</h2>
+            <p>Consulte os cinco recursos da base fictícia de Ciência da Computação.</p>
+          </div>
+        </header>
+        <details>
+          <summary>Catálogo de disciplinas</summary>
+          <ul class="resource-list" id="resource-catalog"></ul>
+        </details>
+        <details>
+          <summary>Currículo do curso</summary>
+          <div id="resource-curriculum"></div>
+        </details>
+        <details>
+          <summary>Oferta semestral</summary>
+          <div class="offer-grid" id="resource-offer"></div>
+        </details>
+        <details>
+          <summary>Manual de orientações</summary>
+          <ol class="resource-list">
+            <li>Consulte o histórico e o currículo antes de escolher as disciplinas do semestre.</li>
+            <li>Confira os pré-requisitos no catálogo e se a disciplina aparece na oferta do período.</li>
+            <li>Salve o plano, reabra a versão gravada e leve suas dúvidas ao orientador.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Guia de atividades dos departamentos</summary>
+          <dl class="department-list">
+            <dt>Dados</dt>
+            <dd>Laboratório de modelagem e consulta de dados, associado a Banco de Dados I.</dd>
+            <dt>Software</dt>
+            <dd>Oficina de projeto e revisão de código, associada a Engenharia de Software.</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="panel overview" id="recommendation" aria-labelledby="recommendation-title" hidden>
+        <header class="panel-header">
+          <div>
+            <h2 id="recommendation-title">Sugestão por semestre</h2>
+            <p>O roteiro considera o currículo, as equivalências, o histórico e a oferta.</p>
+          </div>
+          <button class="button primary" type="button" id="generate-recommendation">Gerar roteiro</button>
+        </header>
+        <div id="recommendation-content" aria-live="polite"></div>
       </section>
 
       <section class="panel overview" id="overview" aria-labelledby="overview-title" hidden>
@@ -100,8 +173,21 @@
             <h2 id="overview-title"></h2>
             <p id="overview-description"></p>
           </div>
+          <label class="semester" id="closing-control">
+            <span>Histórico de encerramento de E01</span>
+            <select id="closing-history">
+              <option value="deviation">INF201 pendente</option>
+              <option value="regular">INF201 concluída</option>
+            </select>
+          </label>
         </header>
         <div id="overview-content"></div>
+      </section>
+
+      <section class="panel overview access-notice" id="access-notice" aria-labelledby="access-title" hidden>
+        <h2 id="access-title">Acesso negado</h2>
+        <p id="access-description"></p>
+        <a class="button secondary" id="access-return" href="#plano">Voltar à minha área</a>
       </section>
     </div>
   </main>
