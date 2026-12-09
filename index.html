@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132e2b">
+  <title>CAOSTECH · Aconselhamento acadêmico</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div><strong>CAOSTECH</strong><span>Portal acadêmico</span></div>
+    </div>
+
+    <p class="nav-label" id="profile-label">Perfil de acesso</p>
+    <nav class="profile-nav" aria-labelledby="profile-label">
+      <button type="button" data-profile="student" aria-current="true">Estudante</button>
+      <button type="button" data-profile="advisor">Orientador</button>
+      <button type="button" data-profile="coordinator">Coordenação</button>
+    </nav>
+
+    <div class="demo-label"><span aria-hidden="true"></span> Ambiente de demonstração</div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <span>Aconselhamento acadêmico</span>
+      <div class="identity">
+        <span class="avatar" id="avatar" aria-hidden="true">MC</span>
+        <span id="identity">Marina Costa · E01</span>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <header class="hero">
+        <p class="hero-context">Ciência da Computação</p>
+        <h1 id="hero-title">Meu plano acadêmico</h1>
+        <p id="hero-description">Consulte a oferta de disciplinas e organize seu próximo semestre.</p>
+      </header>
+
+      <section id="student-view" class="planner" aria-label="Planejamento acadêmico">
+        <section class="panel catalog" aria-labelledby="catalog-title">
+          <header class="panel-header">
+            <div>
+              <h2 id="catalog-title">Catálogo de disciplinas</h2>
+              <p>Confira a oferta e os pré-requisitos.</p>
+            </div>
+            <label class="semester">
+              <span>Semestre</span>
+              <select id="semester">
+                <option value="2027.1">2027.1</option>
+                <option value="2027.2">2027.2</option>
+              </select>
+            </label>
+          </header>
+          <ul class="course-list" id="catalog-list"></ul>
+          <details class="history">
+            <summary>Histórico de disciplinas concluídas</summary>
+            <ul id="history-list"></ul>
+          </details>
+        </section>
+
+        <section class="panel plan" aria-labelledby="plan-title">
+          <header class="panel-header">
+            <div>
+              <h2 id="plan-title">Plano do semestre</h2>
+              <p id="plan-term">Semestre 2027.1</p>
+            </div>
+            <span class="tag tag-neutral" id="plan-status">Salvo</span>
+          </header>
+          <ul class="plan-list" id="plan-list"></ul>
+          <p class="empty" id="empty-plan" hidden>Adicione disciplinas pelo catálogo para começar.</p>
+          <div class="plan-total">
+            <span>Carga horária total</span>
+            <strong id="plan-hours">0 h</strong>
+          </div>
+          <div class="feedback" id="feedback" role="status" aria-atomic="true"></div>
+          <div class="plan-actions">
+            <button class="button primary" type="button" id="save-plan">Salvar plano</button>
+            <button class="button secondary" type="button" id="reopen-plan">Reabrir plano salvo</button>
+          </div>
+          <details class="scenario">
+            <summary>Caso de teste CT005</summary>
+            <p>Em 2027.1, adicione INF201 (Estruturas de Dados) e tente salvar. O pré-requisito INF101 está pendente. Reabra o plano para conferir a versão salva.</p>
+          </details>
+        </section>
+      </section>
+
+      <section class="panel overview" id="overview" aria-labelledby="overview-title" hidden>
+        <header class="panel-header">
+          <div>
+            <h2 id="overview-title"></h2>
+            <p id="overview-description"></p>
+          </div>
+        </header>
+        <div id="overview-content"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
