@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 572" width="920" height="572" role="img" aria-labelledby="title description">
+  <title id="title">Diagrama de casos de uso da CAOSTECH</title>
+  <desc id="description">O Estudante participa de UC01 a UC05. O Orientador participa de UC01, UC02, UC05 e UC06. A Coordenação de Graduação participa de UC01, UC05 e UC06.</desc>
+  <defs>
+    <g id="actor" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cy="-18" r="7"/>
+      <path d="M0 -11 V13 M-20 0 H20 M0 13 L-12 30 M0 13 L12 30"/>
+    </g>
+  </defs>
+
+  <rect width="920" height="572" rx="12" fill="#fffdf7"/>
+  <rect x="170" y="17" width="580" height="538" fill="#f5f7ef" stroke="#688077" stroke-width="1.6"/>
+  <text x="460" y="45" text-anchor="middle" fill="#172e2a" font-family="system-ui, sans-serif" font-size="18" font-weight="700">CAOSTECH · Sistema de Aconselhamento Acadêmico</text>
+
+  <!-- Associações de cada ator, terminando na borda das elipses. -->
+  <g fill="none" stroke-width="1.7">
+    <g id="estudante-associacoes" stroke="#3c7761">
+      <path d="M107 246 L302 95 M107 246 L302 179 M107 246 L302 263 M107 246 L302 347 M107 246 L302 431"/>
+    </g>
+    <g id="orientador-associacoes" stroke="#456274">
+      <path d="M814 174 L611 87 M814 174 L618 179 M814 174 L611 423 M814 174 L611 507"/>
+    </g>
+    <g id="coordenacao-associacoes" stroke="#956d33">
+      <path d="M814 416 L611 103 M814 416 L611 439 M814 416 L611 523"/>
+    </g>
+  </g>
+
+  <g fill="#fff" stroke="#51786c" stroke-width="1.6">
+    <ellipse cx="460" cy="95" rx="158" ry="28"/>
+    <ellipse cx="460" cy="179" rx="158" ry="28"/>
+    <ellipse cx="460" cy="263" rx="158" ry="28"/>
+    <ellipse cx="460" cy="347" rx="158" ry="28"/>
+    <ellipse cx="460" cy="431" rx="158" ry="28"/>
+    <ellipse cx="460" cy="515" rx="158" ry="28"/>
+  </g>
+
+  <g fill="#172e2a" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600">
+    <text x="460" y="88"><tspan fill="#3e6659" font-size="11" font-weight="750">UC01</tspan><tspan x="460" dy="19">Acessar aconselhamento</tspan></text>
+    <text x="460" y="172"><tspan fill="#3e6659" font-size="11" font-weight="750">UC02</tspan><tspan x="460" dy="19">Consultar recursos acadêmicos</tspan></text>
+    <text x="460" y="256"><tspan fill="#3e6659" font-size="11" font-weight="750">UC03</tspan><tspan x="460" dy="19">Montar ou revisar plano</tspan></text>
+    <text x="460" y="340"><tspan fill="#3e6659" font-size="11" font-weight="750">UC04</tspan><tspan x="460" dy="19">Obter roteiro personalizado</tspan></text>
+    <text x="460" y="424"><tspan fill="#3e6659" font-size="11" font-weight="750">UC05</tspan><tspan x="460" dy="19">Acompanhar progresso</tspan></text>
+    <text x="460" y="508"><tspan fill="#3e6659" font-size="11" font-weight="750">UC06</tspan><tspan x="460" dy="19">Consultar alertas de desvio</tspan></text>
+  </g>
+
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700">
+    <use href="#actor" transform="translate(87 246)" color="#3c7761"/>
+    <text x="87" y="299" fill="#285344">Estudante</text>
+    <use href="#actor" transform="translate(834 174)" color="#456274"/>
+    <text x="834" y="227" fill="#365262">Orientador</text>
+    <use href="#actor" transform="translate(834 416)" color="#956d33"/>
+    <text x="834" y="469" fill="#755019">Coordenação<tspan x="834" dy="20">de Graduação</tspan></text>
+  </g>
+</svg>

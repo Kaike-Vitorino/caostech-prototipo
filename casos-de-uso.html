@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132e2b">
+  <title>Diagrama de casos de uso · CAOSTECH</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div><strong>CAOSTECH</strong><span>Portal acadêmico</span></div>
+    </div>
+
+    <nav class="page-nav" aria-label="Páginas do protótipo">
+      <a href="./">‹ Voltar ao protótipo</a>
+      <a href="./casos-de-uso.html" aria-current="page">Diagrama de casos de uso</a>
+    </nav>
+
+    <div class="demo-label"><span aria-hidden="true"></span> Ambiente de demonstração</div>
+  </aside>
+
+  <main>
+    <div class="topbar">Aconselhamento acadêmico</div>
+
+    <div class="workspace">
+      <header class="hero">
+        <p class="hero-context">Especificação funcional</p>
+        <h1>Diagrama de casos de uso</h1>
+        <p>Funções previstas para estudante, orientador e coordenação de graduação.</p>
+      </header>
+
+      <figure class="panel use-case-figure">
+        <p class="scroll-hint">Deslize para ver o diagrama completo.</p>
+        <div class="diagram-scroll" role="region" aria-label="Diagrama UML" tabindex="0">
+          <img src="./diagrama-casos-de-uso.svg" width="920" height="572"
+            alt="Diagrama UML com seis casos de uso no limite da CAOSTECH e três atores externos, conectados aos casos que podem executar. As associações estão descritas na seção abaixo.">
+        </div>
+        <figcaption>Baseado no Template 02 · Especificação de Casos de Uso</figcaption>
+      </figure>
+
+      <details class="panel use-case-details">
+        <summary>Atores e testes por caso de uso</summary>
+        <dl class="use-case-list">
+          <div>
+            <dt><strong>UC01</strong> Acessar aconselhamento</dt>
+            <dd>Estudante, Orientador e Coordenação de Graduação</dd>
+            <dd>CE01 · CT001 e CT002</dd>
+          </div>
+          <div>
+            <dt><strong>UC02</strong> Consultar recursos acadêmicos</dt>
+            <dd>Estudante e Orientador</dd>
+            <dd>CE02 · CT003</dd>
+          </div>
+          <div>
+            <dt><strong>UC03</strong> Montar ou revisar plano</dt>
+            <dd>Estudante</dd>
+            <dd>CE03 · CT004, CT005 e CT006</dd>
+          </div>
+          <div>
+            <dt><strong>UC04</strong> Obter roteiro personalizado</dt>
+            <dd>Estudante</dd>
+            <dd>CE04 · CT007 e CT008</dd>
+          </div>
+          <div>
+            <dt><strong>UC05</strong> Acompanhar progresso</dt>
+            <dd>Estudante (próprio plano), Orientador (vínculo) e Coordenação de Graduação (curso)</dd>
+            <dd>CE05 · CT009</dd>
+          </div>
+          <div>
+            <dt><strong>UC06</strong> Consultar alertas de desvio</dt>
+            <dd>Orientador (vínculo) e Coordenação de Graduação (curso)</dd>
+            <dd>CE06 · CT010</dd>
+          </div>
+        </dl>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

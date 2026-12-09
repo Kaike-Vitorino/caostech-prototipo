@@ -4,6 +4,8 @@ Protótipo estático em HTML, CSS e JavaScript. Os perfis e dados acadêmicos s�
 
 [Abrir a demonstração no GitHub Pages](https://kaike-vitorino.github.io/caostech-prototipo/)
 
+[Ver o diagrama de casos de uso](https://kaike-vitorino.github.io/caostech-prototipo/casos-de-uso.html) com os atores e os casos UC01 a UC06 do Template 02.
+
 ## Como apresentar
 
 1. No perfil **Estudante**, mantenha o semestre **2027.1**. O estudante E01 começa com Matemática Discreta no plano salvo.

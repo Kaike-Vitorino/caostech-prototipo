@@ -78,6 +78,11 @@ button { cursor: pointer; }
 .profile-nav button:hover { background: #1b413a; }
 .profile-nav button[aria-current] { color: white; background: #234a42; border-color: #3e655b; font-weight: 650; }
 .profile-nav button[aria-current]::before { background: #ffd47d; border-color: #ffd47d; }
+.page-nav { display: grid; gap: 4px; }
+.profile-nav + .page-nav { margin-top: 21px; padding-top: 12px; border-top: 1px solid #3e655b; }
+.page-nav a { display: block; padding: 10px 12px; border-radius: 9px; color: #dce8df; font-size: .84rem; text-decoration: none; }
+.page-nav a:hover, .page-nav a[aria-current] { background: #234a42; color: #fff; }
+.page-nav a[aria-current] { font-weight: 650; }
 .demo-label { margin: auto 8px 0; padding-top: 26px; color: #c5d8cb; font-size: .75rem; }
 .demo-label span { display: inline-block; width: 7px; height: 7px; margin-right: 4px; border-radius: 50%; background: #ffd47d; }
 
@@ -227,6 +232,22 @@ button { cursor: pointer; }
 .metric strong { display: block; color: #245549; font-size: 1.6rem; }
 .metric span { display: block; margin-top: 4px; font-size: .8rem; color: var(--muted); }
 
+.use-case-figure, .use-case-details { margin: 24px 0 0; }
+.use-case-figure { container-type: inline-size; }
+.diagram-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.diagram-scroll img { display: block; width: min(100%, 960px); min-width: 740px; height: auto; margin-inline: auto; }
+.use-case-figure figcaption { margin-top: 12px; color: var(--muted); font-size: .8rem; }
+.scroll-hint { display: none; margin-bottom: 9px; color: var(--muted); font-size: .8rem; }
+@container (width < 742px) {
+  .scroll-hint { display: block; }
+}
+.use-case-details summary { width: fit-content; cursor: pointer; color: var(--green-dark); font-weight: 650; font-size: .9rem; }
+.use-case-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; margin: 15px 0 0; }
+.use-case-list > div { padding: 11px; border: 1px solid var(--line); border-radius: 8px; background: #f7f8f1; }
+.use-case-list dt { font-weight: 650; font-size: .85rem; }
+.use-case-list dt strong { margin-right: 4px; color: var(--green); font-size: .75rem; }
+.use-case-list dd { margin: 5px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+
 @media (max-width: 1080px) {
   body { grid-template-columns: 190px minmax(0, 1fr); }
   .workspace, .topbar { padding-inline: 23px; }
@@ -246,6 +267,9 @@ button { cursor: pointer; }
   .profile-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .profile-nav button { justify-content: center; padding: 8px 3px; font-size: .8rem; }
   .profile-nav button::before { display: none; }
+  .profile-nav + .page-nav { margin-top: 9px; padding-top: 4px; }
+  .page-nav { display: flex; flex-wrap: wrap; }
+  .page-nav a { padding: 8px; font-size: .8rem; }
   .demo-label { display: none; }
   .topbar { min-height: 53px; padding: 8px 14px; font-size: .73rem; }
   .identity { gap: 5px; }
@@ -255,6 +279,7 @@ button { cursor: pointer; }
   .hero h1 { font-size: 1.9rem; }
   .hero::after { right: -150px; }
   .planner, .overview { margin-top: 14px; }
+  .use-case-figure, .use-case-details { margin-top: 14px; }
   .panel { padding: 15px; }
   .metrics { gap: 6px; }
   .metric { padding: 8px; }
